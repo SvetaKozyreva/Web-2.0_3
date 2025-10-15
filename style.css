@@ -1,0 +1,130 @@
+body {
+    /* Фон: Світліший темно-синій градієнт */
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* Градієнт: Від темно-синього до середнього синього */
+    background: linear-gradient(to bottom, #000055, #2B3A67); 
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    background-color: #1A3E6D; 
+    padding: 30px; 
+    border-radius: 15px; 
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 255, 255, 0.15); 
+    border: none; /* Прибираємо рамку */
+}
+
+h1 {
+    color: #ADD8E6; /* Світло-синій */
+    margin-bottom: 15px;
+}
+
+.controls {
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 1.1em;
+    color: #ADD8E6; /* Світлий текст */
+}
+
+#reset-button {
+    /* Яскравий червоний акцент */
+    padding: 8px 15px;
+    cursor: pointer;
+    background-color: #DC143C; 
+    color: #FFFFFF;
+    border: 1px solid #B22222;
+    border-radius: 6px;
+    font-weight: bold;
+    box-shadow: 0 3px 0 #B22222;
+}
+
+#reset-button:hover {
+    background-color: #B22222; 
+}
+
+#grid {
+    display: grid;
+    /* Рамка сітки: робимо її темно-червоною і тоншою */
+    border: 3px solid #8B0000; 
+    border-radius: 4px;
+    margin: 0 auto;
+}
+
+.cell {
+    width: 35px; 
+    height: 35px;
+    line-height: 35px;
+    text-align: center;
+    /* ЗАКРИТА КЛІТИНКА: Насичений синій */
+    background-color: #4169E1; 
+    border: 2px solid #1E90FF; 
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.3em;
+    user-select: none;
+    color: #FFFFFF;
+}
+/* Прапорець */
+.cell.flag::after {
+    content: '🚩';
+    font-size: 1.3em;
+    color: #FF4500; /* Яскраво-червоний/оранжевий */
+}
+
+.cell:hover:not(.open):not(.flag) {
+    background-color: #1E90FF; 
+}
+
+/* Стилі для відкритих клітинок */
+.cell.open {
+    background-color: #0000A0; 
+    border: 1px solid #0000CD;
+    cursor: default;
+    color: #ADD8E6; /* Світлий текст чисел */
+}
+
+/* Палітра для чисел */
+.cell[data-count="1"] { color: #87CEEB; } 
+.cell[data-count="2"] { color: #BA55D3; } 
+.cell[data-count="3"] { color: #FFA07A; } 
+.cell[data-count="4"] { color: #FFD700; } 
+.cell[data-count="5"] { color: #DC143C; } 
+.cell[data-count="6"] { color: #9370DB; } 
+.cell[data-count="7"] { color: #FFFFFF; } 
+.cell[data-count="8"] { color: #F0FFFF; } 
+
+/* Бомба */
+.cell.bomb {
+    background-color: #DC143C; 
+    color: #FFFFFF;
+    font-size: 1.5em;
+}
+
+/* Повідомлення про гру */
+#message {
+    margin-top: 15px;
+    padding: 10px;
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #FFFFFF;
+    border-radius: 6px;
+}
+
+.win {
+    background-color: #4169E1; /* Синій для перемоги */
+}
+
+.lose {
+    background-color: #DC143C; /* Червоний для програшу */
+}
+
+.hidden {
+    display: none;
+}
